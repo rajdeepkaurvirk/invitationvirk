@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,9 +11,18 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
+/* OPTIONAL: if you own the exact font file from your reference image,
+   drop it next to this file and it is used automatically.
+   If the file is missing, the Google font fallback below is used. */
+@font-face{
+  font-family:"Le Jour Serif";
+  src:local("Le Jour Serif"),url("LeJourSerif.otf") format("opentype");
+  font-display:swap;
+}
+
 :root {
   --deep:#091c1a;
   --deep-soft:#102824;
@@ -24,6 +32,10 @@
   --cream:#f8eedc;
   --muted:#d9c9aa;
   --rose:#c99d91;
+
+  /* FONT SYSTEM (from your reference): Le Jour Serif look for headings + names, DM Sans for everything else */
+  --display:"Le Jour Serif","Bodoni Moda",Georgia,serif;
+  --sans:"DM Sans",Arial,sans-serif;
 }
 
 * { box-sizing:border-box; }
@@ -38,7 +50,8 @@ html,body {
 body {
   background:var(--deep);
   color:var(--ivory);
-  font-family:"Playfair Display",Georgia,serif;
+  font-family:var(--sans);
+  font-variant-numeric:lining-nums;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
   overscroll-behavior:none;
@@ -142,14 +155,15 @@ body {
 .eyebrow,.date-line,.cap,.unit span,.who,
 .where,.links,.date,.elabel,.footer-note,
 .music-label {
-  font-family:"Montserrat",Arial,sans-serif;
+  font-family:var(--sans);
 }
 
 .eyebrow {
-  margin:0 0 1.1rem;
+  margin:0 0 1.2rem;
+  max-width:300px;
   color:var(--gold-light);
-  font-size:clamp(.58rem,1.2vw,.76rem);
-  font-weight:500;
+  font-size:.66rem;
+  font-weight:400;
   letter-spacing:.28em;
   line-height:1.8;
   text-transform:uppercase;
@@ -158,60 +172,59 @@ body {
 /* GRANDPARENTS */
 
 .memorial {
-  margin:0 0 1.1rem;
+  margin:0 0 1.6rem;
+  max-width:320px;
   color:var(--gold-light);
-  font-family:"Montserrat",Arial,sans-serif;
-  font-size:clamp(.54rem,1.05vw,.68rem);
+  font-family:var(--sans);
+  font-size:.62rem;
   font-weight:400;
-  letter-spacing:.18em;
+  letter-spacing:.2em;
   line-height:1.9;
   text-transform:uppercase;
 }
 
+/* NAMES: full first, middle and last name, one line each */
+
 .names {
   margin:0;
   color:var(--ivory);
-  font-family:"Pinyon Script",cursive;
-  font-size:clamp(4.3rem,10vw,8.5rem);
+  font-family:var(--display);
+  font-size:clamp(1rem,4.6vw,2.9rem);
   font-weight:400;
-  line-height:.98;
-  text-shadow:
-    0 0 8px rgba(244,223,173,.48),
-    0 0 25px rgba(216,184,117,.24),
-    0 5px 22px rgba(0,0,0,.35);
-  animation:nameGlow 5s ease-in-out infinite alternate;
+  line-height:1.2;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  text-shadow:0 2px 20px rgba(0,0,0,.45);
 }
 
-@keyframes nameGlow {
-  from {
-    text-shadow:
-      0 0 6px rgba(244,223,173,.32),
-      0 0 18px rgba(216,184,117,.16),
-      0 5px 22px rgba(0,0,0,.35);
-  }
-  to {
-    text-shadow:
-      0 0 10px rgba(244,223,173,.58),
-      0 0 30px rgba(216,184,117,.28),
-      0 5px 22px rgba(0,0,0,.35);
-  }
+.names .nm {
+  display:block;
+  white-space:nowrap;
 }
 
 .names em {
+  display:block;
+  margin:.9em 0;
   color:var(--gold-light);
+  font-family:var(--sans);
   font-style:normal;
-  padding:0 .08em;
+  font-size:.7em;
+  font-weight:300;
+  letter-spacing:0;
+  line-height:1;
+  text-shadow:none;
 }
 
 .date-line {
   display:inline-block;
-  margin-top:1.8rem;
-  padding-top:.8rem;
+  margin-top:2rem;
+  padding-top:.9rem;
   border-top:1px solid rgba(216,184,117,.72);
   color:var(--cream);
-  font-size:.72rem;
-  font-weight:500;
-  letter-spacing:.32em;
+  font-family:var(--sans);
+  font-size:.78rem;
+  font-weight:400;
+  letter-spacing:.34em;
   text-transform:uppercase;
 }
 
@@ -221,7 +234,7 @@ body {
   gap:.65rem;
   margin-top:clamp(2.4rem,8vh,5rem);
   color:rgba(255,250,240,.76);
-  font:500 .58rem "Montserrat",sans-serif;
+  font:400 .6rem var(--sans);
   letter-spacing:.22em;
   text-transform:uppercase;
 }
@@ -248,14 +261,15 @@ body {
 .script-kicker {
   margin:0 0 .3rem;
   color:var(--gold-light);
-  font:400 clamp(2.3rem,5vw,3.7rem) "Pinyon Script",cursive;
+  font:400 clamp(2rem,5vw,3.2rem) var(--display);
+  letter-spacing:.04em;
   text-shadow:0 2px 18px rgba(0,0,0,.35);
 }
 
 .h2 {
   margin:0;
   color:var(--ivory);
-  font:400 clamp(2rem,5vw,3.6rem) "DM Serif Display",Georgia,serif;
+  font:400 clamp(2rem,5vw,3.6rem) var(--display);
   line-height:1.14;
   text-shadow:0 3px 20px rgba(0,0,0,.32);
 }
@@ -340,9 +354,9 @@ body {
 
 .face strong {
   color:#17332d;
-  font:500 clamp(1.55rem,4vw,2.55rem) "Montserrat",sans-serif;
-  letter-spacing:-.06em;
-  font-variant-numeric:tabular-nums;
+  font:400 clamp(1.55rem,4vw,2.55rem) var(--sans);
+  letter-spacing:-.02em;
+  font-variant-numeric:lining-nums tabular-nums;
 }
 
 .unit span {
@@ -357,8 +371,10 @@ body {
 
 .countdown-foot {
   margin-top:clamp(2rem,6vh,3.5rem);
-  color:rgba(255,250,240,.82);
-  font:italic 1.1rem "Playfair Display",serif;
+  color:rgba(255,250,240,.88);
+  font:400 .8rem var(--sans);
+  letter-spacing:.34em;
+  text-transform:uppercase;
 }
 
 /* EVENTS PAGE */
@@ -376,7 +392,7 @@ body {
   margin:0;
   color:var(--gold-light);
   font-size:.63rem;
-  font-weight:600;
+  font-weight:500;
   letter-spacing:.34em;
   text-transform:uppercase;
 }
@@ -402,7 +418,8 @@ body {
 .ev h3 {
   margin:0;
   color:var(--ivory);
-  font:400 clamp(2rem,5vw,3.5rem) "DM Serif Display",Georgia,serif;
+  font:400 clamp(2rem,5vw,3.5rem) var(--display);
+  letter-spacing:.03em;
   line-height:1.12;
   text-shadow:0 2px 15px rgba(0,0,0,.35);
 }
@@ -416,7 +433,7 @@ body {
   background:rgba(9,28,26,.48);
   color:var(--gold-light);
   font-size:clamp(.61rem,1.5vw,.78rem);
-  font-weight:500;
+  font-weight:400;
   letter-spacing:.075em;
   line-height:1.55;
   white-space:normal;
@@ -512,7 +529,7 @@ body {
   max-width:570px;
   margin:0 auto;
   color:var(--cream);
-  font:400 clamp(.88rem,1.8vw,1.02rem)/1.85 "Playfair Display",Georgia,serif;
+  font:300 clamp(.88rem,1.8vw,1.02rem)/1.85 var(--sans);
   text-shadow:0 2px 12px rgba(0,0,0,.4);
 }
 
@@ -533,14 +550,16 @@ body {
   margin-bottom:.35rem;
   color:var(--gold-light);
   font-size:.57rem;
-  font-weight:600;
+  font-weight:500;
   letter-spacing:.2em;
   text-transform:uppercase;
 }
 
 .contact a {
   color:var(--ivory);
-  font:400 1rem "Playfair Display",serif;
+  font:400 1rem var(--sans);
+  letter-spacing:.03em;
+  font-variant-numeric:lining-nums;
   text-decoration:none;
   border-bottom:1px solid rgba(216,184,117,.55);
   padding-bottom:.18rem;
@@ -634,7 +653,7 @@ body {
   border:0;
   background:transparent;
   color:var(--gold-light);
-  font:300 1.35rem "Montserrat",sans-serif;
+  font:300 1.35rem var(--sans);
   cursor:pointer;
   opacity:.82;
   text-shadow:0 2px 8px #000;
@@ -665,32 +684,26 @@ body {
 
   .inner {
     width:88vw;
-    margin-left:7vw;
+    margin-left:6vw;
   }
 
-  /* UPDATED: Balanced mobile name sizing */
-  .names {
-    font-size:clamp(2.7rem,11vw,4rem);
-    line-height:1.15;
-    letter-spacing:-0.02em;
-    padding:0 10px;
-  }
 
   .eyebrow {
     max-width:260px;
-    font-size:.57rem;
-    letter-spacing:.2em;
+    font-size:.6rem;
+    letter-spacing:.22em;
   }
 
   .memorial {
     max-width:280px;
-    font-size:.52rem;
-    letter-spacing:.13em;
+    font-size:.56rem;
+    letter-spacing:.15em;
   }
 
   .date-line {
-    font-size:.62rem;
-    letter-spacing:.24em;
+    margin-top:1.6rem;
+    font-size:.7rem;
+    letter-spacing:.28em;
   }
 
   .countdown-page {
@@ -876,7 +889,9 @@ body {
       </p>
 
       <h1 class="names">
-        Rajdeep Kaur Virk <em>&amp;</em><br>Inderjeet Singh Sangha
+        <span class="nm">Rajdeep Kaur Virk</span>
+        <em>&amp;</em>
+        <span class="nm">Inderjeet Singh Sangha</span>
       </h1>
 
       <div class="date-line">May 2, 2027</div>
@@ -946,7 +961,6 @@ body {
 
       </div>
 
-      <!-- UPDATED: Added wedding date below countdown -->
       <p class="countdown-foot">May 2, 2027</p>
 
     </div>
